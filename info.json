@@ -1,0 +1,17 @@
+{
+  "name": "industrial-flywheels",
+  "version": "1.1.0",
+  "title": "Industrial Flywheels",
+  "author": "Michalycz",
+  "factorio_version": "2.1",
+  "description": "Store surplus electricity in industrial flywheels. Capacitor blocks expand capacity at the cost of discharge power. Space Age adds two advanced tiers, one of which features switchable capacity/speed modes. Native circuits and quality support.",
+  "dependencies": [
+    "base >= 2.0.0",
+    "? space-age",
+    "? quality",
+    "? aai-industry >= 0.6.0",
+    "? secretas",
+    "? Accumulator-V2",
+    "? snouz-big-accumulator"
+  ]
+}

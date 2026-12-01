@@ -1,0 +1,88 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.1.0
+  Meow:
+    - Added full Factoriopedia articles in English, Russian, Polish and Simplified Chinese, and live planet-specific scenes with terrain, scenery, Fulgoran lightning, charged rotors and animated indicators.
+    - Added distinct operating sounds for all four flywheel tiers while charged, including while charging.
+    - Added a capacitor block information panel with stored energy, active flywheel count, network status and optional self-discharge rate.
+    - Added mode-specific cryogenic flywheel indicators: green for capacity, blue for balanced and amber for speed.
+    - The existing animation setting now disables all secondary movement and capacitor chase lights as well as rotor motion, steady status lamps remain visible on charged equipment.
+  Beow:
+    - Replaced building artwork, all four rotor assemblies, stationary chambers, inventory and technology icons, secondary animations and emissive indicators.
+    - Rotor blade counts are now 3, 4, 5 and 6 for tiers 1-4 respectively, stationary interiors and rotor fasteners are independently detailed.
+    - Reworked cast shadows for all five buildings with rightward ground projection and full-opacity shadow masks for the native shadow renderer, retaining antialiased edges.
+  Bebeow:
+    - Synchronize animation and self-discharge settings with actual map settings, clear orphaned animation objects on disable, and expose runtime diagnostics.
+    - Corrected Cabodle progression detection so it no longer depends on Secretas, excluded technologies downstream of the cryogenic flywheel from its prerequisites to avoid introducing dependency cycles.
+    - Electrically disconnected capacitor blocks no longer contribute active expansion bonuses or transfer energy, capacity reductions wait for sufficient discharge.
+    - Preserve stored energy, health, circuit output signal, wire connections and mode when switching internal accumulator variants where supported.
+    - Rotor destruction now damages neighboring flywheels through the normal damage system instead of forcibly destroying them regardless of health.
+    - Removed the mandatory expansion feature flag so ordinary Factorio remains supported.
+  OP:
+    - Removed global object-destruction event polling, use filtered removal events and staggered validity checks instead.
+    - Sparse installations run at 10-tick intervals with active capacitor links or 30-tick intervals otherwise, larger installations retain staggered updates. Cached sound state and skipped empty capacitor-link checks.
+    - Cache physical capacitor neighbors and stagger electrical eligibility checks and dirty link updates, skip redundant variant changes and glow updates.
+    - Indexed cryogenic flywheel positions instead of scanning the full registry during placement/replacement.
+    - Reduced unnecessary accumulator scans during configuration changes and redundant energy reads/writes, use a reverse technology graph for progression checks.
+    - Filter accumulator build events in the engine, schedule 10-tick transfer sampling only when needed, reduce unlinked device sampling and rotor updates, and avoid redundant render writes.
+    - In my mod setup, which consists of 416 active mods, this particular mod consumes 0,2–0,35 ms, reaching a peak of 3 ms during a test involving 718 flywheels.
+  YEP:
+    - Flywheels and capacitor blocks operate without heating, like vanilla accumulators.
+    - Removed Damage Cylinder warning sprites, flashing, alarm helper, corresponding sound and circuit alarm.
+    - Updated entity, item, technology and Factoriopedia descriptions.
+
+---------------------------------------------------------------------------------------------------
+Version: 1.0.9
+  Meow:
+    - Reuse sampled energy, electric network information, update buffers, reduce repeated energy reads and glow updates. In short, a bit of optimization.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.8
+  Meow:
+  - Added separate in-game map settings for self-discharge of flywheels and capacitor blocks versus ordinary accumulators.
+  - Both self-discharge options are now disabled by default.
+  Beow:
+  - Optimized optional ordinary accumulator losses with staggered five-second updates per entity.
+  - Removed per-tick processing when no flywheels or capacitor blocks are placed and reduced active update scheduling overhead.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.7
+  Meow:
+  - Descriptions and translations have been updated. Now they dont look like just another pathetic piece of shit with a set of stats.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.6
+  Meow:
+  - Updated to reflect changes in the new version of Factorio.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.5
+  Meow:
+  - Extravagantly changed the digit 0 to 1 in the relevant version of the game (I know Im an idiot, and just changing a number wasnt enough, come to terms with it).
+---------------------------------------------------------------------------------------------------
+Version: 1.0.4
+  Meow:
+  - Added balanced mode for tier 4 flywheel.
+  - Quality now slows self-discharge for flywheels and capacitor blocks.
+  - Charged rotor destruction damages nearby objects with tier-specific fragments and sparks.
+  - Damaged charged flywheels flash red.
+  - Reworked English, Russian, Polish and Simplified Chinese localization.
+  - Self-discharge is enabled by default, ordinary accumulator full-discharge time defaults to 8 minutes.
+  Beow:
+  - Now, the specific parts of the building that are meant to light up are functioning exactly as intended.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.3
+  Meow:
+  - Fixed a bug related to self-discharge: flywheels at full charge could remain that way indefinitely without discharging at all, whereas those with a partial charge could discharge almost instantly.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.2
+  Meow:
+  - Fixed a bug involving different collision masks.
+  - The name of the Tier 4 flywheel has been changed (the original intention was to name the flywheel itself, rather than referring to its tier).
+  - The cryogenic flywheel sprite has been adjusted.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+  Meow:
+  - Added 2x2 capacitor blocks and the two-mode Space Age tier IV flywheel.
+  - Added optional self-discharge and configurable bank effects.
+  - Updated sprites and animations.
+  - Added optional AAI Industry integration, AAI is not required.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+  Meow:
+  - Meow?
